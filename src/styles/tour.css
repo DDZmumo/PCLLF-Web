@@ -1,0 +1,187 @@
+.viewer {
+  width: min(1200px, 94vw, calc((100dvh - 152px) * 16 / 9));
+  max-width: none;
+  max-height: 96dvh;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  padding: 0;
+  background: #0c1018;
+  color: var(--ink);
+  box-shadow: 0 25px 96px #0009;
+  overscroll-behavior: contain;
+}
+
+.viewer::backdrop {
+  background: rgba(2, 4, 9, 0.88);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] { animation: viewer-in 220ms var(--ease); }
+}
+
+@keyframes viewer-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+.viewer header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 10px 18px;
+}
+
+.viewer h2 {
+  font: 600 15px/1.4 var(--font-sans);
+  margin: 0;
+}
+
+.viewer img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  background: #07090e;
+}
+
+.viewer img { max-height: 80dvh; }
+
+.section-tour {
+  opacity: 0;
+  transition: opacity 260ms var(--ease), visibility 0s linear 270ms;
+}
+
+.section-tour[data-state='active'] {
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.tour-screen {
+  position: absolute;
+  inset: var(--top) 0 calc(var(--bottom) + 58px);
+  overflow: clip;
+  user-select: none;
+}
+
+.tour-screen img { max-width: none; }
+.tour-screen * { pointer-events: none; }
+body[data-section='tour'] #app > .stage-host { display: none; }
+
+.tour-controls {
+  position: absolute;
+  bottom: calc(var(--bottom) + 14px);
+  left: 50%;
+  width: min(680px, 100% - 2 * var(--side));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.tour-controls .icon-btn { flex-shrink: 0; }
+.tour-status {
+  font: 13px/1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.tour-details,
+.detail-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.tour-details:hover,
+.detail-close:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.tour-track { display: flex; flex: 1; }
+.tour-track button { padding: 14px 2px; flex: 1; }
+.tour-track button::after {
+  content: '';
+  display: block;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--line-2);
+}
+
+.tour-track button.passed::after { background: #597aa7; }
+.tour-track button[aria-current='step']::after,
+.tour-track button:hover::after { background: var(--accent); }
+
+@media (max-width: 680px) {
+  .tour-track { display: none; }
+  .tour-controls { justify-content: center; gap: 14px; }
+  .tour-status { text-align: center; }
+  .viewer { width: 96vw; }
+}
+
+@media (max-width: 485px) {
+  .bottombar { grid-template-columns: 1fr; grid-template-rows: 34px 18px; }
+  .bottom-nav { width: 100%; justify-content: space-between; }
+  .bottom-right { justify-self: center; }
+  .nav-item { height: 34px; padding-inline: 5px; }
+  .catalogue { padding-inline: 6px; }
+}
+
+.details {
+  --top: 64px;
+  --bottom: 16px;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.details::backdrop { background: var(--bg); }
+.details[data-view='anatomy'] { background: radial-gradient(ellipse at 50% 50%, #12203b, var(--bg) 70%); }
+.details[data-view='features'] .stage-host { display: none; }
+.detail-content { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 3;
+  margin: 0 var(--side);
+  height: var(--top);
+  border-bottom: 1px solid var(--line);
+}
+.detail-head h2 { margin: 0; font-size: 17px; }
+.detail-close { width: 36px; padding: 0; }
+.details .section[hidden] { display: none; }
+.details .ana-intro { top: calc(var(--top) + 3vh); }
+.details .ana-tools { margin-top: 16px; }
+.details .ana-overview { height: 36px; }
+.ana-select { display: none; }
+@media (max-width: 900px) {
+  .details { --top: 56px; }
+  .details .ana-intro { top: calc(var(--top) + 12px); }
+  .details .ana-overview { display: none; }
+  .details .ana-hint { display: inline; }
+  .ana-select {
+    display: block;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--bg-2);
+    color: var(--ink);
+    font: inherit;
+    padding: 7px 10px;
+  }
+  .details .ana-tools { margin-top: 0; }
+}
