@@ -8,7 +8,7 @@ import './styles/tour.css';
 
 import { h, prefersReducedMotion, qs } from './lib/dom.ts';
 import { icon } from './lib/icons.ts';
-import { pad2 } from './lib/format.ts';
+import { createChrome } from './core/chrome.ts';
 import { flattenSteps, parseStepHash, stepHash, stepIndex } from './core/steps.ts';
 import { Pager } from './core/pager.ts';
 import { DETAILS, LINKS, SECTIONS } from './data/site.ts';
@@ -70,6 +70,8 @@ const top = h(
   h(
     'nav.top-actions',
     { 'aria-label': '快捷入口' },
+    h('a.neuro-link', { href: asset('neuro/'), 'aria-label': 'Neurosama 双子特别版', title: 'Neurosama Special Version' },
+      icon('heart', 16), h('span', {}, '双子特别版')),
     catalogue,
     h('a.top-link', { href: LINKS.repo, target: '_blank', rel: 'noopener', 'aria-label': 'GitHub 仓库' }, icon('github', 18), h('span', {}, 'GitHub')),
     h('a.top-link', { href: LINKS.qq, target: '_blank', rel: 'noopener', 'aria-label': 'QQ 交流群' }, icon('qq', 18), h('span', {}, '交流群')),
@@ -79,42 +81,11 @@ const topDownload = h('button.btn.btn-small', { type: 'button' }, icon('download
 topDownload.addEventListener('click', () => nav.goTo('download'));
 qs(top, '.top-actions').append(topDownload);
 
-const navButtons = SECTIONS.map((section, i) => {
-  const button = h(
-    'button.nav-item',
-    { type: 'button', 'aria-label': `${pad2(i)} ${section.label}` },
-    h('span.nav-num', {}, pad2(i)),
-    h('span.nav-label', {}, section.label),
-  );
-  button.addEventListener('click', () => nav.goTo(section.id));
-  return button;
-});
-const progress = h('i.bottom-progress');
-const icpNumber = import.meta.env.VITE_ICP_NUMBER?.trim();
-const bottom = h(
-  'footer.bottombar',
-  {},
-  h('span.bottom-meta', {}, 'PCL LIVING FORK', h('b', {}, 'LF')),
-  h('nav.bottom-nav', { 'aria-label': '页面分段' }, ...navButtons),
-  icpNumber ? h('a.bottom-right.beian', { href: LINKS.beian, target: '_blank', rel: 'noopener' }, icpNumber) : null,
-  progress,
-);
-
-const ticks = steps.map((step, i) => {
-  const tick = h('button.ruler-tick', {
-    type: 'button',
-    'aria-label': `第 ${i + 1} 步`,
-    'data-first': step.sub === 0 ? '' : null,
-    tabindex: -1,
-  });
-  tick.addEventListener('click', () => pager?.go(i));
-  return tick;
-});
-const ruler = h('div.ruler', { 'aria-hidden': 'true' }, ...ticks);
+const chrome = createChrome(SECTIONS, steps, sectionLabel, (index) => pager?.go(index));
 
 const stageHost = h('div.stage-host');
 const sectionsHost = h('main.sections', {}, ...views.map((v) => v.el));
-app.append(h('div.backdrop', { 'aria-hidden': 'true' }, h('i.backdrop-glow'), h('i.backdrop-grid')), stageHost, sectionsHost, top, bottom, ruler);
+app.append(h('div.backdrop', { 'aria-hidden': 'true' }, h('i.backdrop-glow'), h('i.backdrop-grid')), stageHost, sectionsHost, top, chrome.bottom, chrome.ruler);
 
 /* ---------- model ---------- */
 
@@ -203,17 +174,7 @@ function apply(index: number, previous: number, instant = false): void {
     views[ref.section]?.enter(ref.sub, direction);
   }
 
-  document.body.dataset.section = meta?.id ?? '';
-  sectionLabel.textContent = meta ? `${pad2(ref.section)} ${meta.label} · ${meta.en}` : '';
-  navButtons.forEach((b, i) => {
-    b.classList.toggle('is-active', i === ref.section);
-    b.setAttribute('aria-current', i === ref.section ? 'true' : 'false');
-  });
-  ticks.forEach((t, i) => {
-    t.classList.toggle('is-active', i === index);
-    t.classList.toggle('is-section', steps[i]?.section === ref.section);
-  });
-  progress.style.transform = `scaleX(${((index + 1) / steps.length).toFixed(4)})`;
+  chrome.update(index);
 
   model.setState({ mode: meta?.id === 'home' ? 'hero' : 'hidden', focus: 0 }, instant);
   const hash = stepHash(ref, SECTIONS);

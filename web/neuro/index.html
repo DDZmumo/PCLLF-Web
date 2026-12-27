@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0910" />
+    <meta name="color-scheme" content="dark" />
+    <title>Neurosama Special Version · PCL Living Fork 双子特别版</title>
+    <meta name="description" content="PCL Living Fork 1.8.4 双子主题特别版。预览 Neuro 与 Evil 的两套动态壁纸、互动桌宠和 Neuro Music，下载 Windows x64 特别版 V1.0。" />
+    <meta property="og:title" content="Neurosama Special Version · PCL Living Fork" />
+    <meta property="og:description" content="欢迎加入蜂群计划。预览双子主题工作台，下载特别版 V1.0。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pcllf.ddzmumo.top/neuro-assets/composition.webp" />
+    <link rel="icon" href="../img/favicon-64.png" type="image/png" />
+    <link rel="preload" as="image" href="../neuro-assets/composition.webp" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="backdrop" aria-hidden="true"><i class="backdrop-glow"></i><i class="backdrop-grid"></i></div>
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Neurosama Special Version 首页">
+          <img src="../neuro-assets/brand.png" width="820" height="224" alt="PCLLF × Neuro-sama" />
+        </a>
+        <div class="top-center"><i class="dot"></i><span class="top-section"></span></div>
+        <nav class="top-actions" aria-label="快捷入口">
+          <a class="top-link back" href="../"><i data-icon="back"></i>普通版</a>
+          <a class="top-link" href="https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme" aria-label="特别版源码" target="_blank" rel="noopener"><i data-icon="github"></i><span>GitHub</span></a>
+          <a class="btn btn-small" href="#download"><i data-icon="download"></i>下载</a>
+        </nav>
+      </header>
+      <div class="stage-host"></div>
+      <main class="sections">
+        <section class="section section-hero" data-page="home" aria-label="双子特别版">
+          <div class="hero-backdrop" aria-hidden="true"><span class="hero-outline">NEURO</span></div>
+          <div class="hero-copy pe">
+            <p class="eyebrow rise"><i class="dot"></i>PCL Living Fork · Minecraft Java</p>
+            <h1 class="hero-title rise"><span class="hero-title-a">Neurosama</span> <span class="hero-title-b">Special Version</span></h1>
+            <p class="hero-cn rise">欢迎加入蜂群计划</p>
+            <p class="hero-lead rise">Neuro 和 Evil 住进了同一个启动器。切换双子壁纸、整理歌单，和两小只一起进入 Minecraft。</p>
+            <div class="hero-cta rise">
+              <a class="btn btn-primary" href="#download"><i data-icon="download"></i>下载特别版 V1.0</a>
+              <a class="btn btn-ghost" href="#presets">开始漫游<i data-icon="arrowRight"></i></a>
+            </div>
+            <dl class="hero-facts rise">
+              <div><dt>特别版</dt><dd>V1.0</dd></div>
+              <div><dt>基于</dt><dd>PCLLF 1.8.4</dd></div>
+              <div><dt>平台</dt><dd>Windows x64</dd></div>
+              <div><dt>运行时</dt><dd>.NET 10</dd></div>
+            </dl>
+          </div>
+          <a class="scroll-cue pe" href="#presets">向下滚动，逐步探索<i data-icon="arrowDown"></i></a>
+        </section>
+
+        <section class="section showcase" data-page="presets" aria-label="双子壁纸">
+          <div class="show-copy pe">
+            <p class="eyebrow rise"><i class="dot"></i>01 / Wallpapers</p>
+            <h2 class="section-title rise">双子主题工作台</h2>
+            <p class="section-lead rise">在「设置 → 个性化 → 背景」切换两套内置动态壁纸。</p>
+            <div class="switch rise" role="group" aria-label="壁纸预览">
+              <button type="button" aria-controls="shot-composition">你的构成</button>
+              <button type="button" aria-controls="shot-machine">Machine Love</button>
+            </div>
+            <div class="notes rise" aria-live="polite">
+              <p>启动卡片靠右。粉蓝小窗随鼠标移动，靠近侧栏时会退到按钮后方。</p>
+              <p>启动卡片靠左，彩带延伸到窗口之外。使用自定义壁纸时也可以选择卡片位置。</p>
+            </div>
+          </div>
+          <div class="gallery pe">
+            <a id="shot-composition" class="shot" href="../neuro-assets/composition.webp" aria-label="放大预览你的构成"><img src="../neuro-assets/composition.webp" width="1632" height="1008" alt="《你的构成》工作台" /></a>
+            <a id="shot-machine" class="shot" href="../neuro-assets/machine-love.webp" aria-label="放大预览 Machine Love"><img src="../neuro-assets/machine-love.webp" width="1632" height="1008" alt="《Machine Love》工作台" /></a>
+          </div>
+        </section>
+
+        <section class="section showcase" data-page="music" aria-label="Neuro Music">
+          <div class="show-copy pe">
+            <p class="eyebrow rise"><i class="dot"></i>02 / Music</p>
+            <h2 class="section-title rise">Neuro Music</h2>
+            <p class="section-lead rise">从竖栏的音符进入音乐页，按 Neuro、Evil、合唱或原创曲浏览，收藏曲目或创建歌单。</p>
+            <div class="switch rise" role="group" aria-label="音乐页预览">
+              <button type="button" aria-controls="shot-local">本地音乐</button>
+              <button type="button" aria-controls="shot-online">在线曲库</button>
+            </div>
+            <div class="notes rise" aria-live="polite">
+              <p>沿用 PCL\Musics 目录，也可以手动添加文件。同名 LRC 文件会同步显示歌词。</p>
+              <p>在线曲库默认关闭。启用后优先播放匹配的本地文件，在线曲目可前往 <a href="https://neurokaraoke.com/" target="_blank" rel="noopener">NeuroKaraoke</a> 原站查看。</p>
+            </div>
+          </div>
+          <div class="gallery pe">
+            <a id="shot-local" class="shot" href="../neuro-assets/music.webp" aria-label="放大预览本地音乐"><img src="../neuro-assets/music.webp" width="1440" height="889" alt="Neuro Music 本地音乐 · 示例曲目" /></a>
+            <a id="shot-online" class="shot" href="../neuro-assets/catalogue.webp" aria-label="放大预览在线曲库"><img src="../neuro-assets/catalogue.webp" width="1440" height="889" alt="Neuro Music 在线曲库 · 开发版预览" /></a>
+          </div>
+        </section>
+
+        <section class="section showcase" data-page="guide" aria-label="新手引导与双子桌宠">
+          <div class="show-copy pe">
+            <p class="eyebrow rise"><i class="dot"></i>03 / First launch</p>
+            <h2 class="section-title rise">与双子初次见面</h2>
+            <p class="section-lead rise">首次打开特别版，跟随引导找到壁纸预设和音乐页。引导进度独立记录，原有账号与游戏目录可以继续使用。</p>
+            <div class="companion rise">
+              <img src="../neuro-assets/hug.png" width="160" height="128" alt="两只桌宠拥抱" />
+              <p>两只桌宠会在主页散步、互动，跟随音乐节奏活动。桌宠和鼠标视差均可单独关闭。</p>
+            </div>
+          </div>
+          <div class="gallery pe">
+            <a class="shot" href="../neuro-assets/welcome.webp" aria-label="放大预览特别版引导页"><img src="../neuro-assets/welcome.webp" width="1360" height="802" alt="蜂群计划新手引导欢迎页" /></a>
+          </div>
+        </section>
+
+        <section class="section section-download" data-page="download" aria-label="下载特别版">
+          <div class="dl-scroll pe" data-scroll>
+            <div class="dl-inner">
+              <p class="eyebrow rise"><i class="dot"></i>04 / Download</p>
+              <div class="dl-grid">
+                <div class="dl-left rise">
+                  <p class="dl-kicker">双子特别版 <time datetime="2026-12-27">2026-12-27</time></p>
+                  <h2 class="dl-version">V1.0</h2>
+                  <p class="dl-highlight">两套壁纸、立绘和桌宠已内置。ZIP 解压后与单文件 EXE 为同一程序。</p>
+                  <div class="packages">
+                    <a class="dl-go is-solid" href="https://github.com/DDZmumo/PCL-Living-Fork/releases/download/neuro-v1.0/PCL-Living-Fork-neurosamasp-1.0-win-x64.zip"><i data-icon="download"></i>下载 ZIP <small>45.92 MB</small></a>
+                    <a class="dl-go is-outline" href="https://github.com/DDZmumo/PCL-Living-Fork/releases/download/neuro-v1.0/PCL-Living-Fork-neurosamasp-1.0.exe">下载 EXE <small>72.70 MB</small></a>
+                  </div>
+                  <p class="dl-files">
+                    <a href="https://github.com/DDZmumo/PCL-Living-Fork/releases/download/neuro-v1.0/SHA256SUMS.txt">SHA-256 校验文件</a>
+                    <a href="https://github.com/DDZmumo/PCL-Living-Fork/releases/tag/neuro-v1.0" target="_blank" rel="noopener">完整发布说明 <i data-icon="external"></i></a>
+                  </p>
+                </div>
+                <dl class="requirements rise">
+                  <div><dt>运行环境</dt><dd>Windows x64 需要 <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 桌面运行时（x64）</a>。动态壁纸还需要 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" target="_blank" rel="noopener">WebView2 Runtime</a>。</dd></div>
+                  <div><dt>性能提示</dt><dd>动态壁纸、实时磨砂和悬浮小窗会增加显卡负载。在「设置 → 个性化 → 视觉效果」选择性能模式，可将壁纸切换为静态画面。</dd></div>
+                  <div><dt>独立更新</dt><dd>将程序放入可写目录运行。特别版仅接收 neuro-v 系列更新。需要普通版时，前往<a href="../#download">普通版下载页</a>。</dd></div>
+                </dl>
+              </div>
+              <footer class="site-credits rise">
+                <div class="credit-group">
+                  <a href="https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme">特别版源码</a>
+                  <a href="https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/README.md">素材与鸣谢</a>
+                  <a href="https://github.com/DDZmumo/PCL-Living-Fork/issues/new/choose">问题反馈</a>
+                </div>
+                <div class="credit-group"><a href="https://github.com/DDZmumo/PCLLF-Web">网站源码</a><a href="../">返回普通版</a></div>
+                <p class="credit-origin">本项目为独立同人作品，角色及标志归各自权利人所有。壁纸原画 <a href="https://x.com/lingyouzzz">@lingyouzzz</a> · 动态制作 <a href="https://x.com/_shinbaru">@_shinbaru</a> · 桌宠 <a href="https://linktr.ee/paccha_">Paccha</a> / <a href="https://github.com/qingchenyouforcc/NeurolingsCE-Mascots-Staging">NeurolingsCE</a>（<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>）</p>
+              </footer>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <noscript><p class="noscript"><a href="https://github.com/DDZmumo/PCL-Living-Fork/releases/tag/neuro-v1.0">下载 Neurosama Special Version V1.0</a> · <a href="../">返回普通版</a></p></noscript>
+    <script type="module" src="../src/neuro.ts"></script>
+  </body>
+</html>

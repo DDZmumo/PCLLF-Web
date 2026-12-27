@@ -1,3 +1,14 @@
+/** The closing shots use complete WPF panels. Paired captures share a viewport. */
+export const PANEL_SHOTS = [
+  { id: 'collection', title: '分组收藏夹', line: '分类整理，分享清单', file: 'folder-selected', from: 'folder-browser' },
+  { id: 'graph', title: '模组星图', line: '追溯前置与关联项目', file: 'star-map', from: 'star-map-wide' },
+  { id: 'log', title: '独立游戏日志', line: '跟踪每次启动', file: 'log' },
+  { id: 'repair', title: '依赖修复', line: '确认方案，复查结果', file: 'repair-verified', from: 'repair-plan' },
+  { id: 'login', title: '实例登录', line: '按实例固定登录方式', file: 'instance-login' },
+  { id: 'java', title: 'Java 更新', line: '逐项检查本机版本', file: 'java-update' },
+  { id: 'network', title: '联机诊断', line: '入房前评估直连条件', file: 'network' },
+] as const;
+
 /** A stop is a camera pose, never an independently playing clip. */
 export const SHOTS = [
   { id: 'classic', title: '经典界面', line: '熟悉的顶部导航' },
@@ -13,9 +24,7 @@ export const SHOTS = [
   { id: 'schematic', title: '投影预览', line: '逐层查看建筑' },
   { id: 'agent', title: 'LivingAgent', line: '让予生排查崩溃' },
   { id: 'analysis', title: '读日志，查模组', line: '看看问题出在哪' },
-  { id: 'collection', title: '从收藏安装', line: '一次选好多个资源' },
-  { id: 'graph', title: '模组依赖图', line: '查找缺失的前置' },
-  { id: 'log', title: '独立游戏日志', line: '跟踪每次启动' },
+  ...PANEL_SHOTS,
 ] as const;
 
 export type SceneId = (typeof SHOTS)[number]['id'];

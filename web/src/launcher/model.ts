@@ -8,7 +8,7 @@ type OrbitKey = 'drx' | 'drz' | 'prx' | 'pry';
 
 export interface ModelCallbacks {
   /** A layer (or its label) was clicked in the exploded view. */
-  onSelectLayer(index: number): void;
+  onSelectLayer?(index: number): void;
   /** The assembled launcher was clicked on the prologue. */
   onActivate(): void;
 }
@@ -40,14 +40,15 @@ export class LauncherModel {
 
   constructor(host: HTMLElement, preview: HTMLElement, callbacks: ModelCallbacks) {
     this.callbacks = callbacks;
-    this.layers = LAYERS.map((spec, i) => buildLayer(spec, i));
+    const layers = callbacks.onSelectLayer ? LAYERS : [];
+    this.layers = layers.map((spec, i) => buildLayer(spec, i));
     this.model = h('div.model', { style: `width:${MODEL_SIZE.w}px;height:${MODEL_SIZE.h}px` }, ...this.layers.map((l) => l.root), preview);
     preview.addEventListener('click', () => {
       if (!this.suppressClick && this.state.mode === 'hero') callbacks.onActivate();
     });
     this.rig = h('div.rig', {}, this.model);
     this.leaderSvg = s('svg', { class: 'leaders', 'aria-hidden': 'true' });
-    this.labels = LAYERS.map((spec, i) =>
+    this.labels = layers.map((spec, i) =>
       h(
         'button.scene-label',
         { type: 'button', 'data-index': i, tabindex: -1 },
@@ -101,6 +102,7 @@ export class LauncherModel {
 
   resize(): void {
     if (this.state.mode !== 'hidden') this.pose.setTargets(computePose(this.state, this.viewport()));
+    if (prefersReducedMotion()) this.pose.snap();
     this.kick();
   }
 
@@ -257,13 +259,13 @@ export class LauncherModel {
       layer.root.addEventListener('click', () => {
         if (this.suppressClick) return;
         if (this.state.mode === 'hero') this.callbacks.onActivate();
-        else if (this.state.mode === 'overview' || this.state.mode === 'focus') this.callbacks.onSelectLayer(i);
+        else if (this.state.mode === 'overview' || this.state.mode === 'focus') this.callbacks.onSelectLayer?.(i);
       });
       layer.root.addEventListener('pointerenter', () => this.setHover(i));
       layer.root.addEventListener('pointerleave', () => this.setHover(-1));
     });
     this.labels.forEach((label, i) => {
-      label.addEventListener('click', () => this.callbacks.onSelectLayer(i));
+      label.addEventListener('click', () => this.callbacks.onSelectLayer?.(i));
       label.addEventListener('pointerenter', () => this.setHover(i));
       label.addEventListener('pointerleave', () => this.setHover(-1));
       label.addEventListener('focus', () => this.setHover(i));

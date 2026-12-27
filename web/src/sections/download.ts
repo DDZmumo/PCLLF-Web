@@ -131,6 +131,7 @@ export function createDownload(): SectionView {
   }
 
   const links: [string, string][] = [
+    [asset('neuro/'), 'Neurosama 双子特别版'],
     [LINKS.releases, '历史版本'],
     [LINKS.issues, '问题反馈'],
     [LINKS.qq, 'QQ 交流群'],
@@ -164,7 +165,7 @@ export function createDownload(): SectionView {
           'ol.dl-index',
           {},
           ...links.map(([href, label], i) =>
-            h('li', {}, h('a', { href, ...external }, h('span', {}, pad2(i + 1)), label, icon('arrowRight', 14))),
+            h('li', {}, h('a', { href, ...(href.startsWith('https:') ? external : {}) }, h('span', {}, pad2(i + 1)), label, icon('arrowRight', 14))),
           ),
         ),
       ),

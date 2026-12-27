@@ -2,37 +2,19 @@ import { h, stagger } from '../lib/dom.ts';
 import { icon } from '../lib/icons.ts';
 import { RELEASES } from '../data/releases.ts';
 import { stripTagPrefix } from '../lib/version.ts';
-import { asset } from '../launcher/mockup.ts';
+import { createWindowStack } from '../launcher/preview-stack.ts';
 import type { Navigator, SectionView } from './types.ts';
 
 const appearances = [
-  { image: 'workbench', label: '现代 · 深色' },
-  { image: 'day', label: '现代 · 浅色' },
-  { image: 'classic', label: '经典界面' },
+  { image: 'img/workbench.webp', label: '现代 · 深色' },
+  { image: 'img/day.webp', label: '现代 · 浅色' },
+  { image: 'img/classic.webp', label: '经典界面' },
 ];
 
 export function createHero(nav: Navigator): SectionView & { preview: HTMLElement } {
   const stable = RELEASES.find((r) => r.channel === 'stable');
   const stableVersion = stable ? stripTagPrefix(stable.tag) : '';
-  const windows = appearances.map(({ image, label }) =>
-    h('img', { src: asset(`img/${image}.webp`), alt: label, draggable: 'false', decoding: 'async' }),
-  );
-  const preview = h('div.hero-preview', {}, ...windows);
-  const choices = appearances.map(({ label }, i) => {
-    const button = h('button', { type: 'button' }, label);
-    button.addEventListener('click', () => select(i));
-    return button;
-  });
-
-  function select(selected: number): void {
-    windows.forEach((img, i) => {
-      const position = (i - selected + windows.length) % windows.length;
-      img.dataset.position = ['front', 'right', 'left'][position];
-      img.setAttribute('aria-hidden', String(i !== selected));
-      choices[i]?.setAttribute('aria-pressed', String(i === selected));
-    });
-  }
-  select(0);
+  const { preview, selector } = createWindowStack(appearances);
 
   const download = h(
     'button.btn.btn-primary',
@@ -53,7 +35,7 @@ export function createHero(nav: Navigator): SectionView & { preview: HTMLElement
     h('p.eyebrow.rise', {}, h('i.dot'), 'MINECRAFT JAVA LAUNCHER · C# / .NET 10'),
     h('h1.hero-title.rise', {}, h('span.hero-title-a', {}, 'PCL'), h('span.hero-title-b', {}, 'Living Fork')),
     h('p.hero-cn.rise', {}, '源自 PCL 的双界面 Minecraft 启动器'),
-    h('p.hero-lead.rise', {}, '在种子地图上找一片樱花林，飞近看看。锁定常用模组的版本，把调好的整合包分享给朋友。'),
+    h('p.hero-lead.rise', {}, '用模组星图查看依赖关系，按收藏夹管理资源。为每个实例设置登录方式，启动前检查并修复缺失的前置。'),
     h('div.hero-cta.rise', {}, download, watch),
     h(
       'dl.hero-facts.rise',
@@ -71,7 +53,7 @@ export function createHero(nav: Navigator): SectionView & { preview: HTMLElement
     { id: 'section-home', 'aria-label': '序章' },
     h('div.hero-backdrop', { 'aria-hidden': 'true' }, h('span.hero-outline', {}, 'PCL-LF')),
     copy,
-    h('div.hero-choices.pe.rise', { role: 'group', 'aria-label': '预览启动器界面' }, ...choices),
+    selector,
     explore,
   );
 

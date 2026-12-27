@@ -4,9 +4,9 @@
 
 # PCL Living Fork Web
 
-[**PCL Living Fork**](https://github.com/DDZmumo/PCL-Living-Fork) 的官网与下载站
+[**PCL Living Fork**](https://github.com/DDZmumo/PCL-Living-Fork) 官方网站
 
-*滚一下，拆开工作台。再往前，飞进樱花林里看看。 (｡•̀ᴗ-)✧*
+提供启动器实机界面预览、功能说明、版本更新记录与安装包下载。
 
 [![启动器正式版](https://img.shields.io/github/v/release/DDZmumo/PCL-Living-Fork?style=flat-square&label=PCLLF&color=3b82f6)](https://github.com/DDZmumo/PCL-Living-Fork/releases/latest)
 [![网站许可](https://img.shields.io/badge/Web-AGPL--3.0--only-64748b?style=flat-square)](LICENSE)
@@ -14,6 +14,7 @@
 [![QQ 交流群](https://img.shields.io/badge/QQ-加入交流群-12B7F5?style=flat-square&logo=tencentqq&logoColor=white)](https://qm.qq.com/q/MX1RivlHeE)
 
 [**打开官网**](https://pcllf.ddzmumo.top/) ·
+[Neurosama 特别版](https://pcllf.ddzmumo.top/neuro/) ·
 [开始漫游](https://pcllf.ddzmumo.top/#tour) ·
 [查看更新](https://pcllf.ddzmumo.top/#timeline) ·
 [下载启动器](https://pcllf.ddzmumo.top/#download) ·
@@ -24,12 +25,16 @@
   <img src="docs/assets/homepage-day.jpg" alt="PCL Living Fork Web 首页，右侧可以切换现代工作台的深浅主题与经典界面" width="100%">
 </picture></a>
 
-<sub>点图进入官网。首页的三个窗口可以切换，也可以按住拖动。</sub>
+<sub>首页支持切换现代工作台的深浅主题及经典界面，拖动窗口可调整预览角度。</sub>
 
 <details>
-<summary>展开看看工作台拆解、种子地图和自由飞行</summary>
+<summary>查看工作台拆解、模组星图、分组收藏夹与世界预览</summary>
 <br>
 <table>
+  <tr>
+    <td align="center" width="50%"><a href="https://pcllf.ddzmumo.top/#tour/14"><img src="docs/assets/folders.jpg" alt="按收藏夹筛选资源和批量整理" width="100%"></a><br><sub>分组收藏夹 · 批量管理</sub></td>
+    <td align="center" width="50%"><a href="https://pcllf.ddzmumo.top/#tour/15"><img src="docs/assets/star-map.jpg" alt="以模组为中心展开项目关联" width="100%"></a><br><sub>模组星图 · 依赖与关联项目</sub></td>
+  </tr>
   <tr>
     <td align="center" width="50%"><a href="https://pcllf.ddzmumo.top/#tour/3"><img src="docs/assets/workbench.jpg" alt="工作台控件分层展开" width="100%"></a><br><sub>现代工作台 · 分层展开</sub></td>
     <td align="center" width="50%"><a href="https://pcllf.ddzmumo.top/#anatomy/4"><img src="docs/assets/layers.jpg" alt="选中导航竖栏，显示布局和尺寸" width="100%"></a><br><sub>图层检查 · 导航竖栏</sub></td>
@@ -41,20 +46,29 @@
 </table>
 </details>
 
+<details>
+<summary>查看 Neurosama Special Version 实机主页</summary>
+<br>
+<a href="https://pcllf.ddzmumo.top/neuro/"><img src="docs/assets/neuro.jpg" alt="双子特别版首页，展示《你的构成》与《Machine Love》两套启动器主题" width="100%"></a>
+</details>
+
 </div>
 
 ---
 
-## 这里是 PCLLF Web
+## 网站功能
 
-想先看看启动器长什么样？在首页选一下**现代深色、现代浅色或经典界面**，然后向下滚动。16 个镜头从启动按钮一路带你逛到皮肤库、种子地图和 LivingAgent。想仔细看哪一步，停下来就好，往回滚还能沿原路退回去。
+网站采用启动器原生 WPF 控件和窗口的渲染素材。漫游页面支持逐镜浏览和反向回看，功能目录提供详细说明与实机大图。
 
-- **拆开工作台**　到 [第 3 镜](https://pcllf.ddzmumo.top/#tour/3) 点「查看图层」，拖动旋转工作台，单独查看账号卡、竖栏和启动按钮。
-- **找一个具体功能**　打开 [全部功能](https://pcllf.ddzmumo.top/#features)，在六个分类里挑选条目。点实机图可以放大，关闭详情就回到原来的镜头。
-- **直接下载**　在 [下载页](https://pcllf.ddzmumo.top/#download) 切换 CNB 或 GitHub，获取 EXE、ZIP 和 SHA256 校验文件。启动器运行环境为 Windows x64 和 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)。
+- **1.8.4 新增功能**　查看[分组收藏夹](https://pcllf.ddzmumo.top/#tour/14)、[模组星图](https://pcllf.ddzmumo.top/#tour/15)、[引导修复](https://pcllf.ddzmumo.top/#tour/17)、[实例登录](https://pcllf.ddzmumo.top/#tour/18)、[Java 更新](https://pcllf.ddzmumo.top/#tour/19)和[联机诊断](https://pcllf.ddzmumo.top/#tour/20)。
+- **Neurosama Special Version**　[双子特别版专题](https://pcllf.ddzmumo.top/neuro/)提供双子壁纸、Neuro Music、桌宠和引导流程的实机预览，以及独立的下载入口。
+
+- **工作台分层预览**　在[第 3 镜](https://pcllf.ddzmumo.top/#tour/3)选择「查看图层」，拖动旋转工作台，分别查看账号卡、导航竖栏和启动按钮。
+- **功能目录**　[全部功能](https://pcllf.ddzmumo.top/#features)按六个分类展示 27 项功能。点击实机画面可放大查看，关闭详情后返回原镜头。
+- **版本下载**　在[下载页](https://pcllf.ddzmumo.top/#download)选择 CNB 或 GitHub，获取 EXE、ZIP 和 SHA-256 校验文件。启动器运行环境为 Windows x64 和 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)。
 
 > [!TIP]
-> 电脑上可以滚动鼠标或按方向键，手机上直接上下滑动。想把某个镜头分享给朋友，复制当前网址就行。
+> 漫游支持鼠标滚轮、方向键与触控滑动。复制地址栏中的链接即可分享当前镜头。
 
 ## 反馈与交流
 

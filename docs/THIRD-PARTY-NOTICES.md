@@ -24,6 +24,38 @@ Remotion 使用独立许可，免费使用资格取决于使用主体和用途�
 
 网站分层拆解和引线标注的交互设计参考了 [the-masses-travels](https://github.com/Funkierry/the-masses-travels)。启动器与 PCL-CE、PCLSE 等项目的关系见 [PCLLF 来源记录](https://github.com/DDZmumo/PCL-Living-Fork/blob/main/NOTICE.md)。
 
+## 普通版 1.8.4 实机画面
+
+[实机素材目录](../web/public/wpf/)中的下列图片来自启动器的 WPF 控件。原始截图按网站展示尺寸转为 WebP。功能说明对应 [1.8.4 正式版](https://github.com/DDZmumo/PCL-Living-Fork/releases/tag/v1.8.4)。
+
+| 文件 | 采集内容及数据来源 |
+| --- | --- |
+| `folder-browser.webp`、`folder-selected.webp` | 收藏夹侧栏、分组筛选和多选操作。使用示例分组及本地模组包中的项目图标 |
+| `star-map.webp`、`star-map-wide.webp` | [模组星图实机检查](https://github.com/DDZmumo/PCL-Living-Fork/blob/v1.8.4/tests/PCLLF.Native.Facade.Tests/ModStarRelationChecks.cs)中以 [AppleSkin](https://modrinth.com/mod/appleskin) 为起点的公开查询结果，节点上限分别为 50 和 100 |
+| `repair-plan.webp`、`repair-verified.webp` | LivingAgent 修复方案和依赖复查结果，使用隔离测试会话 |
+| `instance-login.webp`、`java-update.webp`、`network.webp` | 实例登录方式、本机运行时更新和陶瓦联机网络诊断，使用示例角色与测试响应 |
+| `visual-profiles.webp`、`visibility.webp` | 个性化设置中的视觉效果与功能隐藏控件 |
+
+## 双子特别版专题
+
+[专题素材目录](../web/public/neuro-assets/)中的文件来自 [NeurosamaTheme 分支](https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme)。相关来源见[主题素材说明](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/README.md)和[主题鸣谢清单](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroCredits.cs)。
+
+| 文件 | 原始素材 |
+| --- | --- |
+| `brand.png` | 特别版启动页同款 PCLLF × Neuro-sama 双标，原文件为 [neuro-brand-dark.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-brand-dark.png) |
+| `composition.webp`、`machine-love.webp` | 特别版工作台实机图 [neuro-packed-composition.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-composition.png) 和 [neuro-packed-machine.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-machine.png)，转为 WebP |
+| `music.webp`、`catalogue.webp` | Neuro Music 本地音乐和在线曲库的开发版 WPF 截图，取自 `CatalogPreview/capture/` 中的 `neuro-music.png` 和 `neuro-catalog.png`，使用示例数据 |
+| `welcome.webp` | 特别版首次启动引导的欢迎页实机截图 `neuro-guide-welcome.png` |
+| `hug.png` | Eviling 桌宠的[原始 PNG 帧 hug06.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/Content/Companions/eviling/hug06.png)，仅更改文件名 |
+
+### 角色与壁纸
+
+Neuro-sama、Evil Neuro 及相关标志归各自权利人所有。感谢 [Vedal AI](https://vedal.ai/) 和社区创作者。两套场景的原画由意念艾特感叹号 [@lingyouzzz](https://x.com/lingyouzzz) 绘制，动态制作由逆时针系 [@_shinbaru](https://x.com/_shinbaru) 完成。原作品见 Steam 创意工坊的[《你的构成》](https://steamcommunity.com/sharedfiles/filedetails/?id=3853784226)和[《Machine Love》](https://steamcommunity.com/sharedfiles/filedetails/?id=3523482736)。专题展示的是启用这些壁纸后的启动器截图。
+
+### 桌宠
+
+[Paccha](https://linktr.ee/paccha_) 绘制 Neuron 与 Eviling，@promote. 和 @dalekcraft 制作原始配置，qingchenyouforcc 维护 [NeurolingsCE-Qt](https://github.com/qingchenyouforcc/NeurolingsCE-Qt) 的[素材目录](https://github.com/qingchenyouforcc/NeurolingsCE-Mascots-Staging)。目录将两个素材包标为 [CC BY-NC-SA 4.0（署名、非商业性使用、相同方式共享）](https://creativecommons.org/licenses/by-nc-sa/4.0/)。[原始署名全文](licenses/NeurolingsCE-CREDITS.txt)随本仓库保留。
+
 ## 壁纸墙中的整合包
 
 下表按宣传片采集工程记录对应的整合包名称和图标来源。链接指向整合包项目，背景插画和图标可能具有不同的权利人。

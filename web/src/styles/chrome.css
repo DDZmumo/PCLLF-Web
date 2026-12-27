@@ -75,6 +75,36 @@
   gap: 6px;
 }
 
+.neuro-link {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  gap: 7px;
+  padding: 0 10px;
+  color: #ffc0d6;
+  text-decoration: none;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.neuro-link svg { fill: currentColor; }
+.neuro-link path { fill: currentColor; stroke: none; }
+.neuro-link:hover { color: #ffe0ed; }
+
+@media (max-width: 1320px) {
+  .topbar { grid-template-columns: 1fr auto; }
+  .top-center { display: none; }
+}
+
+@media (max-width: 680px) {
+  .neuro-link { padding-inline: 6px; font-size: 12px; gap: 4px; }
+  .brand-text { display: none; }
+}
+
+@media (max-width: 380px) {
+  .neuro-link span { display: none; }
+}
+
 .top-link {
   display: inline-flex;
   align-items: center;
@@ -352,4 +382,12 @@
   .nav-label { font-size: 12px; letter-spacing: 0; }
   .top-actions { gap: 3px; }
   .brand-logo { width: 73px; height: 26px; }
+}
+
+@media (max-width: 485px) {
+  .bottombar { grid-template-columns: 1fr; grid-template-rows: 34px 18px; }
+  .bottom-nav { width: 100%; justify-content: space-between; }
+  .bottom-right { justify-self: center; }
+  .nav-item { height: 34px; padding-inline: 5px; }
+  .catalogue { padding-inline: 6px; }
 }

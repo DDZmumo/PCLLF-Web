@@ -50,6 +50,11 @@ test('pickReleases returns the newest stable and a newer pre-release', () => {
   assert.equal(picked[0]?.assets.length, 3);
 });
 
+test('Neurosama uses its own download page and never replaces a regular release', () => {
+  const picked = pickReleases([release('neuro-v1.0', false), release('v1.8.4', false)]);
+  assert.deepEqual(picked.map((r) => r.tag), ['v1.8.4']);
+});
+
 test('pickReleases hides a pre-release that is older than the stable release', () => {
   const picked = pickReleases([release('v1.6.0', false), release('v1.6.0-pre-4', true)]);
   assert.deepEqual(

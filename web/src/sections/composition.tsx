@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { FRAMES_PER_STEP, SHOTS } from '../data/tour.ts';
+import { FRAMES_PER_STEP, PANEL_SHOTS, SHOTS } from '../data/tour.ts';
 import { MODEL_SIZE, SHEET_CLIP, SURFACES } from '../data/layers.ts';
 
 // The same minimum-jerk curve as the original Remotion camera. Each pose is
@@ -12,6 +12,7 @@ function progress(t: number, start: number, end: number) {
 
 const mix = (from: number, to: number, p: number) => from + (to - from) * p;
 const capture = (file: string) => staticFile(`wpf/${file}.webp`);
+const panelStart = SHOTS.length - PANEL_SHOTS.length;
 
 const partDepth: Record<(typeof SURFACES)[number]['file'], number> = {
   sheet: -210, AccountCardSurface: 82, NavigationSurface: 82, frost: -72,
@@ -30,13 +31,15 @@ const upcoming: Record<string, string[]> = {
   seed: ['tower', 'cut'],
   world: ['agent', 'agent-icon'],
   schematic: ['ask', 'inspect', 'reply'],
-  agent: ['favorites', 'graph', 'log'],
 };
 
 export function warmNextShot(index: number): void {
   const shot = SHOTS[index];
   if (!shot) return;
-  for (const file of upcoming[shot.id] ?? []) {
+  const next = PANEL_SHOTS[index + 1 - panelStart];
+  const files = next ? [next.file] : upcoming[shot.id] ?? [];
+  if (next && 'from' in next) files.push(next.from);
+  for (const file of files) {
     const image = new Image();
     image.fetchPriority = 'low';
     image.src = capture(file);
@@ -250,15 +253,38 @@ function Assistant({ t, layout }: { t: number; layout: Layout }) {
 }
 
 function Cards({ t, layout }: { t: number; layout: Layout }) {
-  return <>{['favorites', 'graph', 'log'].map((file, i) => {
-    const local = t - (14 + i);
-    if (Math.abs(local) >= 1) return null;
-    const d = Math.sign(local) * progress(Math.abs(local), 0, 1);
-    const x = layout.x + d * layout.width * 1.08;
-    const y = layout.y - Math.abs(d) * layout.height * 0.38;
-    return <Panel key={file} file={file} x={x} y={y} width={layout.size * (1 - 0.32 * Math.abs(d))}
-      opacity={1 - progress(Math.abs(local), 0.6, 1)}
-      style={{ transform: `translate(-50%, -50%) perspective(2100px) rotateY(${-58 * d}deg) rotateZ(${-12 * d}deg)` }} />;
+  return <>{PANEL_SHOTS.map((shot, i) => {
+    const age = t - (panelStart + i + 1);
+    if (Math.abs(age) >= 1) return null;
+
+    // Reach the viewing plane early so a second WPF state has time to appear.
+    // The star map opens around its central node as the camera pulls back.
+    const enter = 1 - progress(age, -1, -0.26);
+    const exit = progress(age, 0, 0.86);
+    const travel = exit - enter;
+    const stars = shot.id === 'graph';
+    const focus = 1 - progress(age, -0.58, 0);
+    const reveal = progress(age, -0.43, -0.03);
+    const arc = stars ? exit : travel;
+    const x = layout.x + arc * layout.width * 1.08;
+    const y = layout.y - Math.abs(arc) * layout.height * 0.34;
+    // The login and Java captures are taller than the other WPF panels.
+    const size = shot.id === 'login' || shot.id === 'java'
+      ? Math.min(layout.size, layout.height * 1.19)
+      : layout.size;
+    const scale = stars ? 1 + 0.38 * focus - 0.32 * exit : 1 - 0.32 * Math.abs(travel);
+    const style = {
+      transform: `translate(-50%, -50%) perspective(2100px) rotateY(${-54 * arc}deg) rotateZ(${-10 * arc}deg)`,
+      clipPath: stars && enter > 0 ? `circle(${76 * (1 - enter)}% at 50% 58%)` : undefined,
+    };
+    return <Panel key={shot.id} file={shot.file} x={x} y={y} width={size * scale}
+      opacity={1 - progress(Math.abs(age), 0.61, 0.98)} style={style}>
+      {'from' in shot && reveal < 1 && <Still file={shot.from} style={{
+        inset: 0,
+        clipPath: stars ? undefined : `inset(${reveal * 100}% 0 0)`,
+        opacity: stars ? 1 - reveal : 1,
+      }} />}
+    </Panel>;
   })}</>;
 }
 
@@ -293,7 +319,7 @@ export function TourComposition() {
     {t > 5 && t < 9 && <Gallery t={t} layout={layout} />}
     {t > 8 && t < 12 && <Worlds t={t} layout={layout} />}
     {t > 11 && t < 14 && <Assistant t={t} layout={layout} />}
-    {t > 13 && <Cards t={t} layout={layout} />}
+    {t > panelStart && <Cards t={t} layout={layout} />}
     <Captions t={t} layout={layout} />
   </AbsoluteFill>;
 }

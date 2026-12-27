@@ -1,49 +1,4 @@
-.viewer {
-  width: min(1200px, 94vw, calc((100dvh - 152px) * 16 / 9));
-  max-width: none;
-  max-height: 96dvh;
-  border: 1px solid var(--line-2);
-  border-radius: 16px;
-  padding: 0;
-  background: #0c1018;
-  color: var(--ink);
-  box-shadow: 0 25px 96px #0009;
-  overscroll-behavior: contain;
-}
-
-.viewer::backdrop {
-  background: rgba(2, 4, 9, 0.88);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .viewer[open] { animation: viewer-in 220ms var(--ease); }
-}
-
-@keyframes viewer-in {
-  from { opacity: 0; transform: scale(0.97); }
-}
-
-.viewer header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px 10px 18px;
-}
-
-.viewer h2 {
-  font: 600 15px/1.4 var(--font-sans);
-  margin: 0;
-}
-
-.viewer img {
-  display: block;
-  width: 100%;
-  object-fit: contain;
-  background: #07090e;
-}
-
-.viewer img { max-height: 80dvh; }
+@import './preview.css';
 
 .section-tour {
   opacity: 0;
@@ -120,15 +75,6 @@ body[data-section='tour'] #app > .stage-host { display: none; }
   .tour-track { display: none; }
   .tour-controls { justify-content: center; gap: 14px; }
   .tour-status { text-align: center; }
-  .viewer { width: 96vw; }
-}
-
-@media (max-width: 485px) {
-  .bottombar { grid-template-columns: 1fr; grid-template-rows: 34px 18px; }
-  .bottom-nav { width: 100%; justify-content: space-between; }
-  .bottom-right { justify-self: center; }
-  .nav-item { height: 34px; padding-inline: 5px; }
-  .catalogue { padding-inline: 6px; }
 }
 
 .details {

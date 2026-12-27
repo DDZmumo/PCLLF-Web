@@ -1,8 +1,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { clampStep, flattenSteps, parseStepHash, stepHash, stepIndex } from '../src/core/steps.ts';
+import { CHAPTERS } from '../src/data/features.ts';
 import { DETAILS, SECTIONS } from '../src/data/site.ts';
-import { SHOTS } from '../src/data/tour.ts';
+import { PANEL_SHOTS, SHOTS } from '../src/data/tour.ts';
+
+test('every tour panel has native captures and opens exactly one matching feature', () => {
+  const items = CHAPTERS.flatMap((chapter) => chapter.items);
+  const checkAsset = (path: string) => assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), path);
+  for (const item of items) checkAsset(item.image);
+  for (const shot of PANEL_SHOTS) {
+    checkAsset(`wpf/${shot.file}.webp`);
+    if ('from' in shot) checkAsset(`wpf/${shot.from}.webp`);
+    const matches = items.filter((item) => item.scenes?.includes(shot.id));
+    assert.equal(matches.length, 1, shot.id);
+  }
+  assert.deepEqual(SHOTS.slice(13, 16).map((shot) => shot.title), ['分组收藏夹', '模组星图', '独立游戏日志']);
+});
 
 test('the last tour shot leads directly to updates and detail links stay independent', () => {
   const route = flattenSteps(SECTIONS).map((ref) => stepHash(ref, SECTIONS));
