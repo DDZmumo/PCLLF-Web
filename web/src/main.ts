@@ -62,8 +62,8 @@ const top = h(
   {},
   h(
     'a.brand',
-    { href: '#home', 'aria-label': 'PCL Living Fork 首页' },
-    h('img.brand-logo', { src: asset('img/logo-light.svg'), alt: '', width: 30, height: 30 }),
+    { href: '#home', 'aria-label': 'PCL Living Fork Web 首页' },
+    h('img.brand-logo', { src: asset('img/logo-web.svg'), alt: 'PCLLF Web', width: 90, height: 32 }),
     h('span.brand-text', {}, h('b', {}, 'PCL Living Fork'), h('small', {}, 'PCLLF · MINECRAFT LAUNCHER')),
   ),
   h('div.top-center', {}, h('i.dot'), sectionLabel),

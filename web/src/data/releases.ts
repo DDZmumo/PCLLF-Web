@@ -43,13 +43,13 @@ export function releasePageUrl(source: DownloadSource, tag: string): string {
 export const RELEASES: readonly ReleaseInfo[] = [
   {
     channel: 'stable',
-    tag: 'v1.8.3',
-    publishedAt: '2026-12-23T16:51:00Z',
+    tag: 'v1.8.4',
+    publishedAt: '2026-12-27T09:30:00Z',
     assets: [
-      { kind: 'exe', name: 'PCL-Living-Fork-1.8.3.exe', size: 27176960 },
-      { kind: 'zip', name: 'PCL-Living-Fork-1.8.3-win-x64.zip', size: 27106354 },
+      { kind: 'exe', name: 'PCL-Living-Fork-1.8.4.exe', size: 27931136 },
+      { kind: 'zip', name: 'PCL-Living-Fork-1.8.4-win-x64.zip', size: 27860348 },
       { kind: 'sums', name: 'SHA256SUMS.txt', size: 192 },
     ],
-    highlights: ['锁定模组、资源包和光影包，批量更新时自动跳过。', '复用已有的模组依赖信息，减少更新时的重复读盘。'],
+    highlights: ['为每个实例固定登录方式，用模组星图查看依赖。', '支持分组收藏夹和 LivingAgent 依赖修复。'],
   },
 ];

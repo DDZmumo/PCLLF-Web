@@ -33,11 +33,11 @@ const preview = (tag: string, publishedAt: string, title: string, points: string
 /** Snapshot of the five latest releases per channel, condensed from their GitHub release notes. */
 export const TIMELINE: TimelineData = {
   stable: [
+    stable('v1.8.4', '2026-12-27T09:30:00Z', '实例登录与模组星图', ['按实例固定登录方式', '分组收藏与依赖修复']),
     stable('v1.8.3', '2026-12-23T16:51:00Z', '资源更新锁定', ['跨页批量锁定与解锁', '复用模组依赖信息']),
     stable('v1.8.2', '2026-12-23T06:41:54Z', '整合包制作', ['克隆、导出与权限管理', '双界面支持英文']),
     stable('v1.8.1', '2026-12-19T06:04:16Z', '实例选择', ['卡片与紧凑列表', '组合搜索版本和加载器']),
     stable('v1.8.0', '2026-12-18T09:37:16Z', '存档与种子探索', ['地图预览与自由飞行', '可选 LivingAgent 助手']),
-    stable('v1.7.1', '2026-12-13T11:34:55Z', '资源直装', ['自动匹配安装目录', '支持另存为原文件']),
   ],
   preview: [
     preview('v1.8.0-pre-1', '2026-12-15T15:31:52Z', '世界预览与助手', ['搜索群系与结构', '助手分析崩溃日志']),
