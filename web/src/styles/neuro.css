@@ -128,26 +128,6 @@ a.scroll-cue { text-decoration: none; }
   transform: scale(0.92) rotate(3deg);
   filter: drop-shadow(0 4px #83243d);
 }
-.receiver-key {
-  position: relative;
-  justify-self: center;
-  z-index: 1;
-  width: 44px;
-  height: 44px;
-}
-.receiver-key.revealed {
-  font: 700 30px/22px var(--font-mono);
-  color: white;
-  text-shadow: -2px 0 #71edff, 2px 0 #ff427d, 0 0 14px #ff7ea9;
-}
-.receiver-key:hover, .receiver-key:focus-visible { color: var(--ice); }
-@media (prefers-reduced-motion: no-preference) {
-  .receiver-key.revealed { animation: receiver-pulse 3s ease-in-out infinite; }
-  @keyframes receiver-pulse {
-    50% { opacity: 0.58; }
-    90% { text-shadow: -4px 1px #71edff, 4px -1px #ff427d; }
-  }
-}
 :root[data-twin='evil'] .twin-logos img:first-child {
   transform: scale(0.92) rotate(-3deg);
   filter: drop-shadow(0 4px #833463);

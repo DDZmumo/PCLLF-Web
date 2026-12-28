@@ -15,7 +15,6 @@ import { h, qs, stagger } from './lib/dom.ts';
 import { icon, type IconName } from './lib/icons.ts';
 import { showPreview } from './sections/preview.ts';
 import { createWallpapers } from './sections/wallpaper.ts';
-import { installReceiver } from './neuro/receiver.ts';
 
 const sections = [
   { id: 'home', label: '序章', en: 'Prologue', steps: 1 },
@@ -77,7 +76,6 @@ function syncWallpapers() {
 }
 homeButtons.addEventListener('click', syncWallpapers);
 qs(app, '.section-hero').append(stack.selector);
-installReceiver(qs(app, '.twin-logos > span'), stack.selector, wallpapers.suspend);
 const model = new LauncherModel(qs(app, '.stage-host'), stack.preview, {
   onActivate: () => pager.go(stepIndex(steps, 1, stack.current)),
 });
