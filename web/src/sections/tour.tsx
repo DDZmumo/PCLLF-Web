@@ -18,6 +18,7 @@ export function createTour(nav: Navigator): SectionView {
   const previous = h('button.icon-btn', { type: 'button', 'aria-label': '上一镜' }, icon('back', 17));
   const next = h('button.icon-btn.is-flip', { type: 'button', 'aria-label': '下一镜' }, icon('back', 17));
   const status = h('span.tour-status', { 'aria-live': 'polite' });
+  const motion = h('button.icon-btn.wall-toggle', { type: 'button', hidden: true });
   const details = h('button.tour-details', { type: 'button', 'aria-haspopup': 'dialog' });
   const track = SHOTS.map((shot, index) => {
     const button = h('button', { type: 'button', title: shot.title, 'aria-label': shot.title });
@@ -27,7 +28,7 @@ export function createTour(nav: Navigator): SectionView {
   const el = h('section.section.section-tour', { id: 'section-tour', 'aria-label': '滚动漫游' },
     screen,
     h('div.tour-controls.pe', {}, previous, status,
-      h('nav.tour-track', { 'aria-label': '漫游镜头' }, ...track), details, next),
+      h('nav.tour-track', { 'aria-label': '漫游镜头' }, ...track), motion, details, next),
   );
 
   let current = -1;
@@ -35,6 +36,20 @@ export function createTour(nav: Navigator): SectionView {
   let raf = 0;
   let active = false;
   let renderedHeight = 0;
+  let paused = false;
+
+  function syncMotion() {
+    const visible = SHOTS[current]?.id === 'wall' && !prefersReducedMotion();
+    el.toggleAttribute('data-moving', visible && !paused && !document.hidden);
+    motion.hidden = !visible;
+    if (!visible) return;
+    motion.title = paused ? '继续滚动壁纸墙' : '暂停滚动壁纸墙';
+    motion.setAttribute('aria-label', motion.title);
+    motion.replaceChildren(paused ? icon('play', 16) : h('i.wall-pause', { 'aria-hidden': true }));
+  }
+  motion.addEventListener('click', () => { paused = !paused; syncMotion(); });
+  document.addEventListener('visibilitychange', syncMotion);
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncMotion);
 
   function renderPlayer(): void {
     const { clientWidth, clientHeight } = screen;
@@ -103,6 +118,7 @@ export function createTour(nav: Navigator): SectionView {
       if (jump || prefersReducedMotion()) frame = target;
       active = true;
       current = index;
+      syncMotion();
       renderPlayer();
       warmNextShot(index);
       moveTo(target, jump);

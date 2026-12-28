@@ -4,7 +4,20 @@ import { existsSync } from 'node:fs';
 import { clampStep, flattenSteps, parseStepHash, stepHash, stepIndex } from '../src/core/steps.ts';
 import { CHAPTERS } from '../src/data/features.ts';
 import { DETAILS, SECTIONS } from '../src/data/site.ts';
-import { PANEL_SHOTS, SHOTS } from '../src/data/tour.ts';
+import { PANEL_SHOTS, SHOTS, WALL_ROWS } from '../src/data/tour.ts';
+
+test('the wallpaper wall has one complete set of WPF windows per seven-column loop', () => {
+  assert.equal(SHOTS[5].id, 'wall');
+  assert.equal(WALL_ROWS[0][3], 'workbench');
+  assert.equal(new Set(WALL_ROWS.flat()).size, 28);
+  for (const row of WALL_ROWS) {
+    assert.equal(row.length, 7);
+    for (const id of row) {
+      const directory = id === 'workbench' ? 'img' : 'wpf';
+      assert.ok(existsSync(new URL(`../public/${directory}/${id}.webp`, import.meta.url)), id);
+    }
+  }
+});
 
 test('every tour panel has native captures and opens exactly one matching feature', () => {
   const items = CHAPTERS.flatMap((chapter) => chapter.items);

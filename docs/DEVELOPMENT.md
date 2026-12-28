@@ -32,6 +32,7 @@ npm run dev
 | 鼠标、键盘、触控与分段定位 | [pager.ts](../web/src/core/pager.ts) · [steps.ts](../web/src/core/steps.ts) |
 | 漫游镜头及字幕 | [tour.ts](../web/src/data/tour.ts) |
 | 滚动定位与镜头转场 | [tour.tsx](../web/src/sections/tour.tsx) · [composition.tsx](../web/src/sections/composition.tsx) |
+| 第 6 镜壁纸墙 | [窗口编排与相机](../web/src/sections/wallpaper-wall.tsx) · [滚动与起伏](../web/src/styles/wallpaper-wall.css) |
 | 工作台控件坐标、图层与相机 | [layers.ts](../web/src/data/layers.ts) · [mockup.ts](../web/src/launcher/mockup.ts) · [poses.ts](../web/src/launcher/poses.ts) |
 | 功能文案、实机图和漫游对应关系 | [features.ts](../web/src/data/features.ts) · [features.ts 视图](../web/src/sections/features.ts) |
 | 实机控件、窗口与站点标识 | [普通版控件](../web/public/wpf/) · [站点图形](../web/public/img/) · [特别版素材](../web/public/neuro-assets/) |
@@ -44,12 +45,15 @@ npm run dev
 
 每个镜头对应一个定格位置，Remotion 根据当前帧计算控件的位置、缩放、旋转和遮罩。滚动时播放器在两个位置之间逐帧定位。中途反向操作会从当前帧返回。系统开启「减少动态效果」时直接显示目标帧。
 
+第 6 镜从工作台拉远，进入由 28 个 WPF 实机窗口组成的壁纸墙。镜头到位后，播放器保持在这一帧，浏览器循环移动各排窗口并改变视角。停留时可暂停滚动，打开详情或切至后台也会暂停。减少动态效果时显示静态构图。
+
 工作台图层按 1256 × 736 的原始 WPF 采集坐标装配。改动图层时，同时检查漫游里的展开效果与独立检查器的引线、焦点和拖动旋转。第 14 至 20 镜使用 `PANEL_SHOTS` 中的 WPF 实机图，`file` 是镜头停下时的画面，可选的 `from` 是同一视口的起始状态。调整镜头顺序时，同步核对 `SHOTS`、各场景的帧区间和功能项的 `scenes`。
 
 | 检查位置 | 预期表现 |
 | --- | --- |
 | [工作台展开](https://pcllf.ddzmumo.top/#tour/3) | 能打开图层检查器，关闭后回到原镜头 |
 | [导航竖栏](https://pcllf.ddzmumo.top/#anatomy/4) | 直接选中第三层，手机可以从下拉列表切换 |
+| [壁纸墙](https://pcllf.ddzmumo.top/#tour/6) | 观察完整滚动周期，检查暂停、继续、详情返回及前后镜头转场 |
 | [种子探索](https://pcllf.ddzmumo.top/#tour/9) | 下一镜推入世界预览，反向滚动退回种子地图 |
 | [世界功能](https://pcllf.ddzmumo.top/#features/4) | 打开对应分类，实机图可以放大 |
 | [分组收藏夹](https://pcllf.ddzmumo.top/#tour/14) · [模组星图](https://pcllf.ddzmumo.top/#tour/15) | 切换分组和选择状态后进入星图，两个镜头各自打开对应的功能详情 |

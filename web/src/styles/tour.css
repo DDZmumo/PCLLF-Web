@@ -33,6 +33,8 @@ body[data-section='tour'] #app > .stage-host { display: none; }
 }
 
 .tour-controls .icon-btn { flex-shrink: 0; }
+.wall-toggle[hidden] { display: none; }
+.wall-pause { width: 9px; height: 12px; border-inline: 3px solid currentColor; }
 .tour-status {
   font: 13px/1.4 var(--font-mono);
   letter-spacing: 0.04em;
@@ -75,6 +77,10 @@ body[data-section='tour'] #app > .stage-host { display: none; }
   .tour-track { display: none; }
   .tour-controls { justify-content: center; gap: 14px; }
   .tour-status { text-align: center; }
+}
+@media (max-width: 380px) {
+  .tour-controls { gap: 8px; }
+  .tour-details { padding-inline: 8px; }
 }
 
 .details {

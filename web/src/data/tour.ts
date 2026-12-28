@@ -9,6 +9,14 @@ export const PANEL_SHOTS = [
   { id: 'network', title: '联机诊断', line: '入房前评估直连条件', file: 'network' },
 ] as const;
 
+/** One period of the PV wall. The normal workbench starts at the centre of row zero. */
+export const WALL_ROWS = [
+  ['wall26', 'wall14', 'wall19', 'workbench', 'wall5', 'wall8', 'wall10'],
+  ['wall16', 'wall11', 'wall9', 'wall2', 'wall0', 'wall13', 'wall15'],
+  ['wall24', 'wall20', 'wall25', 'wall12', 'wall3', 'wall6', 'wall1'],
+  ['wall17', 'wall21', 'wall4', 'wall22', 'wall18', 'wall23', 'wall7'],
+] as const;
+
 /** A stop is a camera pose, never an independently playing clip. */
 export const SHOTS = [
   { id: 'classic', title: '经典界面', line: '熟悉的顶部导航' },

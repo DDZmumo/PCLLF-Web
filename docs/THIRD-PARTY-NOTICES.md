@@ -70,7 +70,26 @@ Neuro-sama、Evil Neuro 及相关标志归各自权利人所有。感谢 [Vedal 
 | `wall1.webp` | [Haste](https://modrinth.com/modpack/plo) |
 | `wall2.webp` | [Additive](https://modrinth.com/modpack/additive) |
 | `wall3.webp` | [Vanilla Perfected](https://modrinth.com/modpack/vanilla-perfected) |
-| `wall4.webp` | [Create+](https://modrinth.com/modpack/create_plus) |
-| `wall5.webp` | [Better MC · Fabric](https://modrinth.com/modpack/better-mc-fabric-bmc2) |
-| `wall6.webp` | [Vulkan Optimized](https://modrinth.com/modpack/vulkan-optimized) |
+| `wall4.webp` | [Homestead](https://modrinth.com/modpack/homestead) |
+| `wall5.webp` | [Aged](https://modrinth.com/modpack/aged) |
+| `wall6.webp` | [Fresh & Smooth](https://modrinth.com/modpack/fresh-smooth) |
 | `wall7.webp` | [Elysium Days](https://modrinth.com/modpack/elysium-days) |
+| `wall8.webp` | [Aged](https://modrinth.com/modpack/aged) |
+| `wall9.webp` | [Prominence II](https://modrinth.com/modpack/prominence-2-fabric) |
+| `wall10.webp` | [Adrenaline](https://modrinth.com/modpack/adrenaline) |
+| `wall11.webp` | [Better MC · Fabric](https://modrinth.com/modpack/better-mc-fabric-bmc2) |
+| `wall12.webp` | [Create+](https://modrinth.com/modpack/create_plus) |
+| `wall13.webp` | [Performium](https://modrinth.com/modpack/performium-was-taken) |
+| `wall14.webp` | [Vulkan Optimized](https://modrinth.com/modpack/vulkan-optimized) |
+| `wall15.webp` | [XPlus PerioTable Modpack (Fabric)](https://modrinth.com/modpack/xplus-2.0-modpack-global) |
+| `wall16.webp` | [Sodium Plus](https://modrinth.com/modpack/sodiumplus) |
+| `wall17.webp` | [Prominence II](https://modrinth.com/modpack/prominence-2-fabric) |
+| `wall18.webp` | [Spunky Boost](https://modrinth.com/modpack/spunky-boost) |
+| `wall19.webp` | [最小的机械动力](https://modrinth.com/modpack/minimalcreate) |
+| `wall20.webp` | [Better MC · Fabric](https://modrinth.com/modpack/better-mc-fabric-bmc2) |
+| `wall21.webp` | [Remarkably Optimized](https://modrinth.com/modpack/remarkably) |
+| `wall22.webp` | [Create+](https://modrinth.com/modpack/create_plus) |
+| `wall23.webp` | [ArdaCraft](https://modrinth.com/modpack/ardacraft) |
+| `wall24.webp` | [Additive](https://modrinth.com/modpack/additive) |
+| `wall25.webp` | [Vulkan Optimized](https://modrinth.com/modpack/vulkan-optimized) |
+| `wall26.webp` | [Vanilla Perfected](https://modrinth.com/modpack/vanilla-perfected) |

@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { FRAMES_PER_STEP, PANEL_SHOTS, SHOTS } from '../data/tour.ts';
+import { FRAMES_PER_STEP, PANEL_SHOTS, SHOTS, WALL_ROWS } from '../data/tour.ts';
 import { MODEL_SIZE, SHEET_CLIP, SURFACES } from '../data/layers.ts';
+import { WallpaperWall } from './wallpaper-wall.tsx';
 
 // The same minimum-jerk curve as the original Remotion camera. Each pose is
 // evaluated at an absolute frame, so going backwards retraces the same path.
@@ -21,11 +22,12 @@ const partDepth: Record<(typeof SURFACES)[number]['file'], number> = {
 };
 
 // Decode upcoming WPF captures while the preceding scene is on screen.
+const wallpaperFiles = WALL_ROWS.flat().filter(file => file !== 'workbench');
 const upcoming: Record<string, string[]> = {
   classic: ['rail', ...Array.from({ length: 6 }, (_, i) => 'glyph' + i)],
-  rail: Array.from({ length: 8 }, (_, i) => 'wall' + i),
-  launch: Array.from({ length: 5 }, (_, i) => 'card' + i),
-  wall: ['skin', 'wardrobe'],
+  rail: wallpaperFiles.slice(0, 8),
+  launch: wallpaperFiles.slice(8),
+  wall: [...Array.from({ length: 5 }, (_, i) => 'card' + i), 'skin', 'wardrobe'],
   account: ['map', 'save'],
   skin: ['aerial', 'flight'],
   seed: ['tower', 'cut'],
@@ -92,7 +94,7 @@ function Workbench({ t, layout }: { t: number; layout: Layout }) {
   const close = progress(t, 3, 4) - progress(t, 5, 5.72);
   const launch = progress(t, 4, 5) - progress(t, 5, 5.72);
   const rail = close - launch;
-  const unfold = progress(t, 5.62, 6);
+  const unfold = progress(t, 5.54, 5.72);
   const tilt = split - close;
   const normal = size / MODEL_SIZE.w * (1 - 0.19 * tilt);
   const zoomRail = Math.min((portrait ? height * 0.49 : height * 0.9) / 315, size / 185);
@@ -154,29 +156,14 @@ function Workbench({ t, layout }: { t: number; layout: Layout }) {
 
 function Gallery({ t, layout }: { t: number; layout: Layout }) {
   const { width, height, portrait, size, y } = layout;
-  const wall = progress(t, 5.55, 6);
   const deck = progress(t, 6, 7);
   const closet = progress(t, 7, 8);
   const exit = progress(t, 8, 9);
-  const tile = Math.min(width * (portrait ? 0.455 : 0.32), height * (portrait ? 0.34 : 0.365));
   const tileY = portrait ? y : height * 0.58;
   return <>
-    {t < 7 && <AbsoluteFill style={{ opacity: wall * (1 - deck) }}>
-      {Array.from({ length: 9 }, (_, i) => {
-        const col = i % 3 - 1;
-        const row = Math.floor(i / 3) - 1;
-        const amount = progress(t, 5.3 + i * 0.022, 6) - deck;
-        const offset = row === 0 ? 1 : -1;
-        const cx = width / 2 + col * tile * 1.075 + offset * (1 - amount) * width * 0.54;
-        const cy = (portrait ? tileY : height * 0.611) + row * tile * 0.641 - Math.sin(amount * Math.PI) * 90;
-        return <div key={i} style={{
-          ...align, left: cx, top: cy, width: tile,
-          transform: `translate(-50%, -50%) perspective(1800px) rotateY(${-col * 9}deg) rotateX(${-8 + row * 2}deg) rotateZ(-5deg)`,
-        }}>
-          <Img src={i === 4 ? staticFile('img/workbench.webp') : capture('wall' + (i < 4 ? i : i - 1))} style={{ width: '100%' }} />
-        </div>;
-      })}
-    </AbsoluteFill>}
+    {t >= 5.5 && t < 6.82 && <WallpaperWall {...layout}
+      fade={progress(t, 5.54, 5.72) * (1 - progress(t, 6.08, 6.82))}
+      pull={progress(t, 5.63, 6)} leave={progress(t, 6, 6.87)} settled={t === 6} />}
     {t > 6 && t < 8 && <AbsoluteFill style={{ opacity: progress(t, 6.1, 6.7) * (1 - closet) }}>
       {[0, 1, 2, 3, 4].map((i) => {
         const pos = i - 2 + 1.55 * (1 - deck) - 1.2 * closet;
@@ -293,7 +280,19 @@ function Captions({ t, layout }: { t: number; layout: Layout }) {
   return <>{SHOTS.map((shot, i) => {
     const age = t - (i + 1);
     if (Math.abs(age) >= 0.68) return null;
-    const center = portrait || shot.id === 'wall' || shot.id === 'account';
+    if (shot.id === 'wall') {
+      const opacity = progress(age, -0.27, -0.04) * (1 - progress(age, 0, 0.32));
+      const fontSize = Math.min(width * (portrait ? 0.105 : 0.055), height * 0.127);
+      return <AbsoluteFill key={shot.id} className="wall-title" style={{ opacity }}>
+        <div style={{ fontSize, transform: `translateY(${(1 - opacity) * 22}px)` }}>
+          {shot.title}
+          <div style={{ opacity: progress(age, -0.19, 0) }}>
+            {shot.line.slice(0, -2)}<span>{shot.line.slice(-2)}</span>
+          </div>
+        </div>
+      </AbsoluteFill>;
+    }
+    const center = portrait || shot.id === 'account';
     const right = shot.id === 'rail' || shot.id === 'launch';
     const cx = width * (center ? 0.5 : right ? 0.73 : 0.18);
     const cy = height * (portrait ? 0.205 : center ? 0.135 : 0.5);

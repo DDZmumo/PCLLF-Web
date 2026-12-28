@@ -1,0 +1,67 @@
+/* Keep one perspective for the entire wall, including the spaces between rows. */
+.wall-camera, .wall-flight, .wall-lane, .wall-slot {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.wall-flight, .wall-lane, .wall-slot { inset: 0; }
+.wall-window {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.3%;
+  box-shadow: 0 16px 28px -8px #010411b8;
+}
+.wall-stage {
+  background: radial-gradient(ellipse at center, #282e39, #111622);
+  overflow: hidden;
+  --wall-motion: paused;
+}
+.wall-title {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #f7f9ff;
+  font-weight: 700;
+  line-height: 1.23;
+  letter-spacing: -.034em;
+  text-shadow: 0 4px 18px #020512a8;
+  background: radial-gradient(ellipse at center, #040816e0 2%, #060b19a8 46%, #080d1836 100%);
+}
+.wall-title span {
+  color: transparent;
+  background: linear-gradient(108deg, #a4e9ff 3%, #99aaff 31%, #ffb7c7 55%, #ffd79d 72%, #91e9dc 98%);
+  background-size: 245% 100%;
+  background-clip: text;
+  text-shadow: none;
+}
+
+/* The player stays paused on the sixth stop. Compositor motion runs only there. */
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(dialog[open])) .section-tour[data-state='active'][data-moving] .wall-stage[data-settled='true'],
+  body:not(:has(dialog[open])) .section-tour[data-state='active'][data-moving] .wall-title {
+    --wall-motion: running;
+  }
+  .wall-flight { animation: wall-flight 16s ease-in-out infinite var(--wall-motion); }
+  .wall-slot { animation: wall-travel 22.4s linear infinite var(--wall-motion); }
+  .wall-window { animation: wall-wave 6.4s ease-in-out infinite var(--wall-motion); }
+  .wall-title span { animation: wall-tint 5s ease-in-out infinite alternate var(--wall-motion, paused); }
+}
+
+/* 7 WPF windows × 105.5% pitch. Each wraps one full window beyond the crop. */
+@keyframes wall-travel {
+  from { transform: translateX(369.25%); }
+  to { transform: translateX(-369.25%); }
+}
+@keyframes wall-flight {
+  0%, 100% { transform: none; }
+  26% { transform: rotateZ(-3deg) rotateX(4deg) translate3d(18%, 54%, -44px); }
+  59% { transform: rotateZ(14deg) rotateX(-8deg) rotateY(13deg) translate3d(-22%, -42%, 110px); }
+  81% { transform: rotateZ(9deg) rotateY(8deg) translate3d(3%, -72%, 8px); }
+}
+@keyframes wall-wave {
+  0%, 100% { transform: translateZ(0) rotateY(-4deg); }
+  25% { transform: translateZ(59px) rotateX(4deg) rotateY(1deg); }
+  50% { transform: translateZ(0) rotateY(4deg); }
+  75% { transform: translateZ(-46px) rotateX(-4deg) rotateY(-1deg); }
+}
+@keyframes wall-tint { to { background-position: 100% 50%; } }
