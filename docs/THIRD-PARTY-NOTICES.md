@@ -46,6 +46,8 @@ Remotion 使用独立许可，免费使用资格取决于使用主体和用途�
 | `composition.webp`、`machine-love.webp` | 特别版工作台实机图 [neuro-packed-composition.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-composition.png) 和 [neuro-packed-machine.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-machine.png)，转为 WebP |
 | `music.webp`、`catalogue.webp` | Neuro Music 本地音乐和在线曲库的开发版 WPF 截图，取自 `CatalogPreview/capture/` 中的 `neuro-music.png` 和 `neuro-catalog.png`，使用示例数据 |
 | `welcome.webp` | 特别版首次启动引导的欢迎页实机截图 `neuro-guide-welcome.png` |
+| `neuro-logo.png` | [特别版 NeuroLogo.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroLogo.png) 原图，网页使用与启动器相同的心形齿轮区域 |
+| `neuron.png`、`eviling.png` 及对应的 `-pat.png` | [双子桌宠](https://github.com/DDZmumo/PCL-Living-Fork/tree/neuro-v1.0/modern/NeuroAssets/Content/Companions) 的 `shime1.png` 和 `shime1pat.png`，仅更改文件名 |
 | `hug.png` | Eviling 桌宠的[原始 PNG 帧 hug06.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/Content/Companions/eviling/hug06.png)，仅更改文件名 |
 
 ### 角色与壁纸

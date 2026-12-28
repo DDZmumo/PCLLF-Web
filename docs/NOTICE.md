@@ -33,7 +33,7 @@ PCL Living Fork 是基于 [Plain Craft Launcher](https://github.com/Meloong-Git/
 
 [双子特别版专题](https://pcllf.ddzmumo.top/neuro/)介绍 [PCLLF 双子主题分支](https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme)的独立同人作品。Neuro-sama、Evil Neuro 的角色及相关标识归各自权利人所有。专题沿用特别版双标，展示两套壁纸的工作台实机画面、首次启动引导和 Neuro Music 开发版截图。曲目、歌单和曲库画面使用演示数据。
 
-专题中的桌宠拥抱图出自 Paccha 绘制的 Eviling 素材包，原目录标注 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。另见[桌宠原始署名](licenses/NeurolingsCE-CREDITS.txt)和[专题素材清单](THIRD-PARTY-NOTICES.md#双子特别版专题)。
+专题中的双子桌宠和拥抱图出自 Paccha 绘制的 Neuron 和 Eviling 素材包，原目录标注 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。另见[桌宠原始署名](licenses/NeurolingsCE-CREDITS.txt)和[专题素材清单](THIRD-PARTY-NOTICES.md#双子特别版专题)。
 
 ## 素材复用
 

@@ -23,6 +23,16 @@ const sections = [
   { id: 'download', label: '下载', en: 'Download', steps: 1 },
 ];
 const app = qs(document, '#app');
+const palettes = app.querySelectorAll<HTMLButtonElement>('.twin-palette button');
+const outline = qs(app, '.hero-outline');
+for (const button of palettes) {
+  button.addEventListener('click', () => {
+    const twin = button.dataset.twin ?? 'neuro';
+    document.documentElement.dataset.twin = twin;
+    outline.textContent = twin.toUpperCase();
+    for (const item of palettes) item.setAttribute('aria-pressed', String(item === button));
+  });
+}
 const steps = flattenSteps(sections);
 const pager = new Pager({ count: steps.length, onChange: (index) => apply(index) });
 const chrome = createChrome(sections, steps, qs(app, '.top-section'), (i) => pager.go(i), 'NEURO × EVIL', 'SP');
