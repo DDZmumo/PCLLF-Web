@@ -19,6 +19,7 @@ export function createWallpapers() {
   const toggle = h('button.motion-toggle', { type: 'button' });
   const clips = new Map<string, HTMLVideoElement>();
   let enabled = !motion.matches && !connection?.saveData;
+  let suspended = false;
   let current: HTMLVideoElement | undefined;
   let active: HTMLElement | null = null;
   let request = 0;
@@ -35,7 +36,7 @@ export function createWallpapers() {
     const ticket = ++request;
     const film = current;
     updateButton();
-    if (!active || !film || document.hidden || !enabled) {
+    if (!active || !film || document.hidden || suspended || !enabled) {
       film?.pause();
       return;
     }
@@ -103,5 +104,10 @@ export function createWallpapers() {
     dialog.addEventListener('close', restore, { once: true });
   }
 
-  return { show, hide, zoom };
+  function suspend(value: boolean) {
+    suspended = value;
+    sync();
+  }
+
+  return { show, hide, zoom, suspend };
 }
