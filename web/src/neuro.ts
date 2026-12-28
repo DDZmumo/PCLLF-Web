@@ -11,9 +11,10 @@ import { Pager } from './core/pager.ts';
 import { flattenSteps, parseStepHash, stepHash, stepIndex } from './core/steps.ts';
 import { LauncherModel } from './launcher/model.ts';
 import { createWindowStack } from './launcher/preview-stack.ts';
-import { qs, stagger } from './lib/dom.ts';
+import { h, qs, stagger } from './lib/dom.ts';
 import { icon, type IconName } from './lib/icons.ts';
 import { showPreview } from './sections/preview.ts';
+import { createWallpapers } from './sections/wallpaper.ts';
 
 const sections = [
   { id: 'home', label: '序章', en: 'Prologue', steps: 1 },
@@ -42,6 +43,38 @@ const stack = createWindowStack([
   { image: '../neuro-assets/composition.webp', label: '你的构成' },
   { image: '../neuro-assets/machine-love.webp', label: 'Machine Love' },
 ]);
+
+function companion(twin: 'Neuro' | 'Evil', response: string) {
+  const label = '戳戳 ' + twin;
+  const button = h('button.mascot', {
+    type: 'button', 'aria-label': label, title: label, 'data-mascot': twin,
+  }, h('span', { 'aria-hidden': true }, response));
+  let reset: number;
+  button.addEventListener('click', () => {
+    window.clearTimeout(reset);
+    button.classList.add('reacting');
+    reset = window.setTimeout(() => button.classList.remove('reacting'), 1800);
+  });
+  return button;
+}
+
+const homeButtons = h('div.wallpaper-choices', {}, ...stack.selector.children);
+stack.selector.replaceChildren(companion('Neuro', 'heart heart heart'), homeButtons, companion('Evil', 'Tutel!'));
+const wallpapers = createWallpapers();
+const presets = qs(app, '[data-page="presets"]');
+const presetButtons = qs(presets, '.switch');
+function syncWallpapers() {
+  const ref = steps[pager.index];
+  if (ref?.section === 0) {
+    wallpapers.show(stack.preview, homeButtons, qs(stack.preview, 'img[data-position="front"]'));
+  } else if (ref?.section === 1) {
+    const shot = qs(presets, '.shot[data-state="active"]');
+    wallpapers.show(shot, presetButtons, qs(shot, 'img'));
+  } else {
+    wallpapers.hide();
+  }
+}
+homeButtons.addEventListener('click', syncWallpapers);
 qs(app, '.section-hero').append(stack.selector);
 const model = new LauncherModel(qs(app, '.stage-host'), stack.preview, {
   onActivate: () => pager.go(stepIndex(steps, 1, stack.current)),
@@ -62,7 +95,8 @@ const pages = sections.map(({ id }, i) => {
   shots.forEach((shot) => shot.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    showPreview(shot.href, qs<HTMLImageElement>(shot, 'img').alt);
+    const dialog = showPreview(shot.href, qs<HTMLImageElement>(shot, 'img').alt);
+    if (el === presets) wallpapers.zoom(dialog, syncWallpapers);
   }));
   return { el, buttons, shots, notes };
 });
@@ -86,6 +120,7 @@ function apply(index: number, instant = false): void {
   });
   chrome.update(index);
   model.setState({ mode: ref.section === 0 ? 'hero' : 'hidden', focus: 0 }, instant);
+  syncWallpapers();
   const hash = stepHash(ref, sections);
   if (location.hash !== hash) history.replaceState(null, '', hash);
 }

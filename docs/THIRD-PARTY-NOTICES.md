@@ -38,7 +38,7 @@ Remotion 使用独立许可，免费使用资格取决于使用主体和用途�
 
 ## 双子特别版专题
 
-[专题素材目录](../web/public/neuro-assets/)中的文件来自 [NeurosamaTheme 分支](https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme)。相关来源见[主题素材说明](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/README.md)和[主题鸣谢清单](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroCredits.cs)。
+[专题素材目录](../web/public/neuro-assets/)中的启动器画面来自 [NeurosamaTheme 分支](https://github.com/DDZmumo/PCL-Living-Fork/tree/NeurosamaTheme)。相关来源见[主题素材说明](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/README.md)和[主题鸣谢清单](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroCredits.cs)。
 
 | 文件 | 原始素材 |
 | --- | --- |
@@ -46,13 +46,15 @@ Remotion 使用独立许可，免费使用资格取决于使用主体和用途�
 | `composition.webp`、`machine-love.webp` | 特别版工作台实机图 [neuro-packed-composition.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-composition.png) 和 [neuro-packed-machine.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/docs/assets/neuro-packed-machine.png)，转为 WebP |
 | `music.webp`、`catalogue.webp` | Neuro Music 本地音乐和在线曲库的开发版 WPF 截图，取自 `CatalogPreview/capture/` 中的 `neuro-music.png` 和 `neuro-catalog.png`，使用示例数据 |
 | `welcome.webp` | 特别版首次启动引导的欢迎页实机截图 `neuro-guide-welcome.png` |
-| `neuro-logo.png` | [特别版 NeuroLogo.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroLogo.png) 原图，网页使用与启动器相同的心形齿轮区域 |
+| `composition.webm`、`machine-love.webm` | 通过[原生预览入口](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/tests/PCLLF.Native.Facade.Tests/NeuroPackedChecks.cs)逐帧采集的 WPF 工作台。包含启动卡片、双子桌宠和窗口边缘的图层，均无音轨 |
+| `neuro-logo.png`、`evil-logo.png` | Vedal AI 的 [Neuro-sama 字标](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/Main/NeuroScene/NeuroLogo.png)和 [Evil Neuro 字标](https://vedal.ai/img/logo-evil-neuro/evil-simple.png) |
+| `neuron-heart.png`、`eviling-tutel.png` | 桌宠原图 `neuron/shime29.png` 和 `eviling/tutel1.png`，仅更改文件名 |
 | `neuron.png`、`eviling.png` 及对应的 `-pat.png` | [双子桌宠](https://github.com/DDZmumo/PCL-Living-Fork/tree/neuro-v1.0/modern/NeuroAssets/Content/Companions) 的 `shime1.png` 和 `shime1pat.png`，仅更改文件名 |
 | `hug.png` | Eviling 桌宠的[原始 PNG 帧 hug06.png](https://github.com/DDZmumo/PCL-Living-Fork/blob/neuro-v1.0/modern/NeuroAssets/Content/Companions/eviling/hug06.png)，仅更改文件名 |
 
 ### 角色与壁纸
 
-Neuro-sama、Evil Neuro 及相关标志归各自权利人所有。感谢 [Vedal AI](https://vedal.ai/) 和社区创作者。两套场景的原画由意念艾特感叹号 [@lingyouzzz](https://x.com/lingyouzzz) 绘制，动态制作由逆时针系 [@_shinbaru](https://x.com/_shinbaru) 完成。原作品见 Steam 创意工坊的[《你的构成》](https://steamcommunity.com/sharedfiles/filedetails/?id=3853784226)和[《Machine Love》](https://steamcommunity.com/sharedfiles/filedetails/?id=3523482736)。专题展示的是启用这些壁纸后的启动器截图。
+Neuro-sama、Evil Neuro 及相关标志归各自权利人所有。感谢 [Vedal AI](https://vedal.ai/) 和社区创作者。两套场景的原画由意念艾特感叹号 [@lingyouzzz](https://x.com/lingyouzzz) 绘制，动态制作由逆时针系 [@_shinbaru](https://x.com/_shinbaru) 完成。原作品见 Steam 创意工坊的[《你的构成》](https://steamcommunity.com/sharedfiles/filedetails/?id=3853784226)和[《Machine Love》](https://steamcommunity.com/sharedfiles/filedetails/?id=3523482736)。专题展示启用这些壁纸后的启动器静态和动态预览。
 
 ### 桌宠
 

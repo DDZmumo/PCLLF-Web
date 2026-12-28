@@ -61,7 +61,7 @@
 网站采用启动器原生 WPF 控件和窗口的渲染素材。漫游页面支持逐镜浏览和反向回看，功能目录提供详细说明与实机大图。
 
 - **1.8.4 新增功能**　查看[分组收藏夹](https://pcllf.ddzmumo.top/#tour/14)、[模组星图](https://pcllf.ddzmumo.top/#tour/15)、[引导修复](https://pcllf.ddzmumo.top/#tour/17)、[实例登录](https://pcllf.ddzmumo.top/#tour/18)、[Java 更新](https://pcllf.ddzmumo.top/#tour/19)和[联机诊断](https://pcllf.ddzmumo.top/#tour/20)。
-- **Neurosama Special Version**　[双子特别版专题](https://pcllf.ddzmumo.top/neuro/)提供双子壁纸、Neuro Music、桌宠和引导流程的实机预览，以及独立的下载入口。
+- **Neurosama Special Version**　[双子特别版专题](https://pcllf.ddzmumo.top/neuro/)支持切换 Neuro 与 Evil 配色，动态预览《你的构成》和《Machine Love》两套实机工作台，并提供 Neuro Music、双子桌宠和引导流程介绍及独立下载入口。
 
 - **工作台分层预览**　在[第 3 镜](https://pcllf.ddzmumo.top/#tour/3)选择「查看图层」，拖动旋转工作台，分别查看账号卡、导航竖栏和启动按钮。
 - **功能目录**　[全部功能](https://pcllf.ddzmumo.top/#features)按六个分类展示 27 项功能。点击实机画面可放大查看，关闭详情后返回原镜头。

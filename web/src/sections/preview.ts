@@ -15,9 +15,10 @@ viewer.addEventListener('click', (event) => {
   if (event.target === viewer) viewer.close();
 });
 
-export function showPreview(src: string, label: string): void {
+export function showPreview(src: string, label: string): HTMLDialogElement {
   title.textContent = label;
   image.src = src;
   image.alt = label;
   viewer.showModal();
+  return viewer;
 }
