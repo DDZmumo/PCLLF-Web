@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <title>代码签名政策 · Code signing policy · PCL Living Fork</title>
+    <link rel="stylesheet" href="../policy.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../">PCL <span>Living Fork</span></a>
+      <nav aria-label="站点导航"><a href="../privacy/">隐私政策</a><a href="../#download">下载</a></nav>
+    </header>
+    <main>
+      <article>
+        <div class="kicker" lang="en">Code signing policy</div>
+        <h1>代码签名政策</h1>
+        <div class="date">更新于 <time datetime="2026-12-30">2026 年 12 月 30 日</time></div>
+        <p class="lead"><strong>当前状态</strong>　PCL-LF 已通过 SignPath Foundation 项目资格审核，并已完成本体和更新兼容程序的测试签名。正式证书仍待签发。测试证书为自签名证书，不用于公开发行。1.8.4 的既有下载文件没有因此获得正式签名。</p>
+        <h2 id="section-1">签名服务与适用范围</h2>
+        <p>Free code signing provided by <a href="https://about.signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</p>
+        <p>本政策适用于 <a href="https://github.com/DDZmumo/PCL-Living-Fork">PCL Living Fork 官方仓库</a>构建的 Windows 启动器。正式签名启用后，具体哪些文件已签名，以<a href="https://github.com/DDZmumo/PCL-Living-Fork/releases">对应版本的发布说明</a>和文件上的有效数字签名为准。旧版本、第三方修改版、模组、整合包、Java 和游戏文件不因使用本启动器而获得项目签名。</p>
+        <h2 id="section-2">谁可以提交、审查和批准</h2>
+        <ul><li><strong>Committers · 代码提交者</strong>　<a href="https://github.com/DDZmumo">DDZmumo</a>、<a href="https://github.com/CosmicComplier">CosmicComplier</a>、<a href="https://github.com/Hydrogen-Peroxide">Hydrogen-Peroxide</a>、<a href="https://github.com/pumivicteap">pumivicteap</a>。</li><li><strong>Reviewers · 代码审查者</strong>　由上述具备仓库写入权限的维护成员审查外部贡献。涉及构建、更新或签名的变更，审查范围包括工作流、产物来源和校验步骤。</li><li><strong>Approver · 正式签名审批人</strong>　<a href="https://github.com/DDZmumo">DDZmumo</a>。GitHub Actions 通过 CI builds 账号提交签名请求。正式签名策略要求一次人工批准，CI 账号不负责批准。</li><li><strong>安全要求</strong>　项目团队成员应在代码托管和签名平台上启用多因素认证。发现未经授权的签名请求时，应暂停相关发布并核查构建来源。</li></ul>
+        <h2 id="section-3">为什么有两个 EXE</h2>
+        <p>普通版采用更新兼容程序时，首次安装的 ZIP 内是启动器本体。为兼容旧版自动更新，单独下载的 EXE 是更新兼容程序，里面嵌入了启动器本体。两者用途不同，完整文件的 SHA256 通常也不同。</p>
+        <p>普通版的两阶段签名流程先签署本体，再将已签名的本体及其摘要封入更新兼容程序，随后签署外层 EXE。构建会核对两层签名和内嵌内容，并对最终下载文件生成校验值。可查看<a href="https://github.com/DDZmumo/PCL-Living-Fork/blob/f40661f9db04c4849dd30d2a9525c74e06e4d4ef/.github/workflows/signpath-test.yml">测试工作流</a>与<a href="https://github.com/DDZmumo/PCL-Living-Fork/actions/runs/52759286577">首次成功记录</a>。</p>
+        <h2 id="section-4">如何核验下载</h2>
+        <ol><li>从<a href="https://github.com/DDZmumo/PCL-Living-Fork/releases">官方发布页</a>确认版本号和文件名。若提供 SHA256SUMS.txt，在 PowerShell 中运行 <code>Get-FileHash -Algorithm SHA256 -LiteralPath &#x27;.\文件名&#x27;</code>，将“文件名”换成实际下载的 EXE 或 ZIP，按同名条目比对。</li><li>如果发布说明标明该文件已签名，右键单击 EXE，打开「属性 → 数字签名 → 详细信息」，核对签名者与签名状态。下载的是 ZIP 时，先校验压缩包，再检查解压出的 EXE。</li><li>如果摘要不符、签名无效或声称已签名却找不到签名，请暂停运行并重新核对来源。不要为了消除提示而安装测试证书或关闭系统防护。</li></ol>
+        <h2 id="section-5">联系与隐私</h2>
+        <p>发现可疑文件，请将下载地址、版本、文件名和 SHA256 发至 <a href="mailto:ddzmumo@qq.com">ddzmumo@qq.com</a>。请勿附带密码、访问令牌或未经处理的私人日志。签名涉及的是项目构建产物，不需要用户上传自己的游戏目录。数据处理说明见<a href="../privacy/">隐私政策</a>。</p>
+        <h2 id="section-6">English summary</h2>
+        <p>Production signing is pending. The completed two-stage run used a self-signed test certificate. The committers listed above review external contributions. DDZmumo is the designated release approver. The signing workflow covers the Windows launcher and its legacy update bridge. See the <a href="../privacy/">Privacy policy</a> for data flows and user controls.</p>
+      </article>
+      <aside>
+        <nav aria-label="本页目录">
+          <strong>本页目录</strong>
+          <a href="#section-1">签名服务与适用范围</a>
+        <a href="#section-2">谁可以提交、审查和批准</a>
+        <a href="#section-3">为什么有两个 EXE</a>
+        <a href="#section-4">如何核验下载</a>
+        <a href="#section-5">联系与隐私</a>
+        <a href="#section-6">English summary</a>
+        </nav>
+      </aside>
+    </main>
+    <footer>
+      <a href="../">返回官网</a>
+      <a href="https://github.com/DDZmumo/PCL-Living-Fork/blob/main/docs/CODE_SIGNING.md">在 GitHub 阅读</a>
+      <a href="https://github.com/DDZmumo/PCLLF-Web">网站源码</a>
+    </footer>
+  </body>
+</html>

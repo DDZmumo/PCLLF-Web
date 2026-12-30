@@ -883,3 +883,25 @@
   .hero-title { margin-bottom: 10px; }
   .hero-choices { top: auto; bottom: calc(var(--bottom) + 10px); }
 }
+
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  margin-top: clamp(10px, 2.4vh, 22px);
+  color: var(--ink-2);
+  font: 500 13px/1.6 var(--font-ui);
+}
+
+.policy-links a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+}
+
+.policy-links a:hover, .policy-links a:focus-visible { color: var(--accent); }
+.dl-left .policy-links { margin: 14px 0; }
+@media (max-height: 720px) {
+  .hero-copy .policy-links { margin-top: 8px; font-size: 12px; }
+}

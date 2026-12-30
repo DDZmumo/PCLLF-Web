@@ -23,6 +23,8 @@ export const DETAILS = [
 ] as const;
 
 export const LINKS = {
+  signing: './code-signing/',
+  privacy: './privacy/',
   websiteRepo: 'https://github.com/DDZmumo/PCLLF-Web',
   repo: `https://github.com/${REPO}`,
   releases: `https://github.com/${REPO}/releases`,

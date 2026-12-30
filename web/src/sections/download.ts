@@ -149,6 +149,10 @@ export function createDownload(): SectionView {
         'div.dl-left.rise',
         {},
         main,
+        h('nav.policy-links', { 'aria-label': '下载前阅读' },
+          h('a', { href: LINKS.signing, lang: 'en' }, 'Code signing policy'),
+          h('a', { href: LINKS.privacy }, '隐私政策'),
+        ),
         h(
           'div.dl-meta',
           {},

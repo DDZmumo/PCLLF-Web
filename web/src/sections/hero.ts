@@ -1,5 +1,6 @@
 import { h, stagger } from '../lib/dom.ts';
 import { icon } from '../lib/icons.ts';
+import { LINKS } from '../data/site.ts';
 import { RELEASES } from '../data/releases.ts';
 import { stripTagPrefix } from '../lib/version.ts';
 import { createWindowStack } from '../launcher/preview-stack.ts';
@@ -44,6 +45,10 @@ export function createHero(nav: Navigator): SectionView & { preview: HTMLElement
       h('div', {}, h('dt', {}, '界面'), h('dd', {}, '现代 / 经典')),
       h('div', {}, h('dt', {}, '平台'), h('dd', {}, 'Windows x64')),
       h('div', {}, h('dt', {}, '运行时'), h('dd', {}, '.NET 10')),
+    ),
+    h('nav.policy-links.rise', { 'aria-label': '项目政策' },
+      h('a', { href: LINKS.signing, lang: 'en' }, 'Code signing policy'),
+      h('a', { href: LINKS.privacy }, '隐私政策'),
     ),
   );
   stagger(copy.querySelectorAll('.rise'));
